@@ -355,7 +355,7 @@ abstract class HashExpression[E] extends Expression {
 
   protected def genHashBytes(b: String, result: String): String = {
     val offset = "Platform.BYTE_ARRAY_OFFSET"
-    s"$result = $hasherClassName.hashUnsafeBytes($b, $offset, $b.length, $result);"
+    s"$result = $hasherClassName.hashUnsafeBytes($b, $offset, $b.length, $result);"  ####there
   }
 
   protected def genHashBoolean(input: String, result: String): String =
@@ -510,7 +510,7 @@ abstract class HashExpression[E] extends Expression {
 /**
  * Base class for interpreted hash functions.
  */
-abstract class InterpretedHashFunction {
+abstract class InterpretedHashFunction {  ####hash
   protected def hashInt(i: Int, seed: Long): Long
 
   protected def hashLong(l: Long, seed: Long): Long
@@ -545,7 +545,7 @@ abstract class InterpretedHashFunction {
       case a: Array[Byte] =>
         hashUnsafeBytes(a, Platform.BYTE_ARRAY_OFFSET, a.length, seed)
       case s: UTF8String =>
-        hashUnsafeBytes(s.getBaseObject, s.getBaseOffset, s.numBytes(), seed)
+        hashUnsafeBytes(s.getBaseObject, s.getBaseOffset, s.numBytes(), seed)   ## recursive call in case of array. Check this though.
 
       case array: ArrayData =>
         val elementType = dataType match {
@@ -611,7 +611,7 @@ abstract class InterpretedHashFunction {
   """,
   since = "2.0.0",
   group = "hash_funcs")
-case class Murmur3Hash(children: Seq[Expression], seed: Int) extends HashExpression[Int] {
+case class Murmur3Hash(children: Seq[Expression], seed: Int) extends HashExpression[Int] {   ####check
   def this(arguments: Seq[Expression]) = this(arguments, 42)
 
   override def dataType: DataType = IntegerType
@@ -637,6 +637,7 @@ object Murmur3HashFunction extends InterpretedHashFunction {
     Murmur3_x86_32.hashLong(l, seed.toInt)
   }
 
+  // hashUnsafeBytes(s.getBaseObject, s.getBaseOffset, s.numBytes(), seed)
   override protected def hashUnsafeBytes(base: AnyRef, offset: Long, len: Int, seed: Long): Long = {
     Murmur3_x86_32.hashUnsafeBytes(base, offset, len, seed.toInt)
   }
@@ -787,7 +788,7 @@ case class HiveHash(children: Seq[Expression]) extends HashExpression[Int] {
       $result = (int) ${HiveHashFunction.getClass.getName.stripSuffix("$")}.hashTimestamp($input);
      """
 
-  override protected def genHashString(input: String, result: String): String = {
+  override protected def genHashString(input: String, result: String): String = {   ####what about this?
     val baseObject = s"$input.getBaseObject()"
     val baseOffset = s"$input.getBaseOffset()"
     val numBytes = s"$input.numBytes()"

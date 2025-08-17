@@ -141,7 +141,7 @@ object V1WritesUtils {
         // expression, so that we can guarantee the data distribution is same between shuffle and
         // bucketed data source, which enables us to only shuffle one side when join a bucketed
         // table and a normal one.
-        val bucketIdExpression = HashPartitioning(bucketColumns, spec.numBuckets)
+        val bucketIdExpression = HashPartitioning(bucketColumns, spec.numBuckets)   #####yo bucketby
           .partitionIdExpression
         WriterBucketSpec(bucketIdExpression, (_: Int) => "")
       }

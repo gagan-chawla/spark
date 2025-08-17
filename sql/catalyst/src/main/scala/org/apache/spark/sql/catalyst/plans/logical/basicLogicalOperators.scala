@@ -1819,10 +1819,10 @@ case class Repartition(numPartitions: Int, shuffle: Boolean, child: LogicalPlan)
     copy(child = newChild)
 }
 
-trait HasPartitionExpressions extends SQLConfHelper {
+trait HasPartitionExpressions extends SQLConfHelper {   ####
 
   val numPartitions = optNumPartitions.getOrElse(conf.numShufflePartitions)
-  require(numPartitions > 0, s"Number of partitions ($numPartitions) must be positive.")
+  require(numPartitions > 0, s"Number of partitions ($numPartitions) must be positive.")  ####
 
   def partitionExpressions: Seq[Expression]
 

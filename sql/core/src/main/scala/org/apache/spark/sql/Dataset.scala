@@ -3650,7 +3650,7 @@ class Dataset[T] private[sql](
    * @since 2.0.0
    */
   @scala.annotation.varargs
-  def repartition(numPartitions: Int, partitionExprs: Column*): Dataset[T] = {
+  def repartition(numPartitions: Int, partitionExprs: Column*): Dataset[T] = {  ####
     repartitionByExpression(Some(numPartitions), partitionExprs)
   }
 

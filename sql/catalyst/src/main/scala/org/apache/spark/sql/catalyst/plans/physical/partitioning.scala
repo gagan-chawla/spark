@@ -296,7 +296,7 @@ trait HashPartitioningLike extends Expression with Partitioning with Unevaluable
  * (including restart), the result of evaluation on `partitionIdExpression` must be unchanged
  * across Spark versions. Violation of this requirement may bring silent correctness issue.
  */
-case class HashPartitioning(expressions: Seq[Expression], numPartitions: Int)
+case class HashPartitioning(expressions: Seq[Expression], numPartitions: Int)  ####
   extends HashPartitioningLike {
 
   override def createShuffleSpec(distribution: ClusteredDistribution): ShuffleSpec =

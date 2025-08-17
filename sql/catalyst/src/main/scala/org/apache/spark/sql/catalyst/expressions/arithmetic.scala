@@ -1158,7 +1158,7 @@ case class Pmod(
     }
   }
 
-  private def pmod(a: Int, n: Int): Int = {
+  private def pmod(a: Int, n: Int): Int = {   ####simple
     val r = a % n
     if (r < 0) {(r + n) % n} else r
   }

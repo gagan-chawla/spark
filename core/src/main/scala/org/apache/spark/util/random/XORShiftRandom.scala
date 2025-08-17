@@ -37,7 +37,7 @@ private[spark] class XORShiftRandom(init: Long) extends JavaRandom(init) {
 
   def this() = this(System.nanoTime)
 
-  private var seed = XORShiftRandom.hashSeed(init)
+  private var seed = XORShiftRandom.hashSeed(init)  ####
 
   // we need to just override next - this will be called by nextInt, nextDouble,
   // nextGaussian, nextLong, etc.
